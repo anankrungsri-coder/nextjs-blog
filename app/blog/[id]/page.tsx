@@ -1,13 +1,6 @@
-import { Blog } from "@/app/api/blogs/route";
+import { getBlogs } from "@/app/api/blogs/data";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-
-async function getBlogs(): Promise<Blog[]> {
-  const res = await fetch(`http://localhost:3002/api/blogs`);
-  if (!res.ok) return [];
-  const data = await res.json();
-  return data.blogs ?? [];
-}
 
 export async function generateMetadata({
   params,

@@ -1,10 +1,8 @@
 import React from "react";
-import { Blog } from "../api/blogs/route";
+import { Blog, getBlogs } from "../api/blogs/data";
 
 async function page() {
-  const res = await fetch(`http://localhost:3002/api/blogs`);
-
-  const jsonData = await res.json();
+  const blogs = await getBlogs();
 
   return (
     <div className="px-6 py-10 max-w-5xl mx-auto">
@@ -19,7 +17,7 @@ async function page() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {jsonData.blogs.map((blog: Blog) => (
+        {blogs.map((blog: Blog) => (
           <a
             key={blog.id}
             className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl p-5 flex flex-col gap-3 cursor-pointer hover:border-gray-300 dark:hover:border-gray-600 transition-colors"
